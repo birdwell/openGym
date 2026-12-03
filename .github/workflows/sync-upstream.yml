@@ -1,0 +1,47 @@
+# Keeps this fork's main in step with DuarteSantos8/openGym.
+# Clean merges land on main automatically. On a conflict it opens an issue
+# so the merge can be done by hand (git fetch upstream && git merge upstream/main).
+#
+# GitHub's default token cannot push upstream changes to .github/workflows.
+# Add a fine-grained token with Contents + Workflows write on this repo as the
+# SYNC_TOKEN secret so those syncs go through too.
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: sync-upstream
+
+jobs:
+  sync:
+    if: github.repository != 'DuarteSantos8/openGym'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge upstream main
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set +e
+          out=$(gh api -X POST "repos/$REPO/merge-upstream" -f branch=main 2>&1)
+          code=$?
+          echo "$out"
+          if [ $code -eq 0 ]; then exit 0; fi
+          title="Upstream sync needs a manual merge"
+          if ! gh issue list -R "$REPO" --state open --search "$title in:title" --json number --jq '.[0].number' | grep -q .; then
+            gh issue create -R "$REPO" --title "$title" --body "The scheduled sync could not merge upstream/main.
+
+          \`\`\`
+          $out
+          \`\`\`
+
+          Fix locally: git fetch upstream && git merge upstream/main, resolve conflicts, push.
+          If the error mentions workflows, add a SYNC_TOKEN secret (see sync-upstream.yml)."
+          fi
+          exit 1
