@@ -55,3 +55,10 @@ test('the prompts tell the Coach how to train a cut', async () => {
   const create = (await import('node:fs')).readFileSync(new URL('../coach/prompts/create.md', import.meta.url), 'utf8');
   assert.match(create, /weightGoal\.dir/);
 });
+
+test('a hold range: sizes, read as plus or minus `hi` by the prompt', async () => {
+  assert.deepEqual(weightGoalOf({ rateGoal: { dir: 'hold', by: 'w', lo: 0, hi: 0.25 } }), { dir: 'hold', rate: { by: 'w', lo: 0, hi: 0.25 } });
+  const src = (await import('node:fs')).readFileSync(new URL('../coach/prompts/common.md', import.meta.url), 'utf8');
+  assert.match(src, /holding anything from `-hi` to `hi`/);
+  assert.match(src, /not proof of what they eat now/);
+});

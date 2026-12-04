@@ -9,7 +9,7 @@ Design a complete plan from `coachProfile` (their intake answers) and, if presen
 - Only exercises from `library`. Respect `equipment`, `limitations`, and `dislikes` — a plan someone will not do is a plan that failed.
 - If `history.workingWeights` is present, any starting `weight` you set must be at or below what they have already handled for that exercise. For anything they have not trained, omit `weight` entirely — the app's first session sets the baseline.
 - 1–7 routines, each 3–12 exercises, compound work before accessories.
-- If `weightGoal.dir` is `lose`, build the plan for a calorie deficit (see "Training on a cut"): compound lifts first in every session, moderate volume that fits recovery on fewer calories, accessories kept short. Say in `summary` that the plan is built to keep strength during the cut.
+- If `weightGoal.dir` is `lose`, build the plan for the cut they are aiming at (see "Training on a cut"): compound lifts first in every session, moderate volume that fits recovery on fewer calories, accessories kept short. Say in `summary` that the plan is built to keep strength while they lose weight.
 
 ## Output
 
