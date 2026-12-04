@@ -1118,8 +1118,14 @@ export function parseBodyweight(text, { unit = 'kg' } = {}) {
       return finishBodyweight(out, unit, source)
     }
     // a weight-only CSV: whichever weight column it has
-    const wCol = map.weightKg ?? map.weightLb ?? map.weight
+    let wCol = map.weightKg ?? map.weightLb ?? map.weight
     const dCol = map.date ?? map.startTime
+    // Happy Scale writes "Date,Recorded,Moving Average": the weigh-in is "Recorded", in the
+    // app's own unit, which the header does not name. The moving average is not a weigh-in.
+    if (wCol === undefined && dCol !== undefined) {
+      const rec = rows[0].findIndex(h => norm(String(h ?? '')) === 'recorded')
+      if (rec >= 0) { wCol = rec; source = 'Happy Scale' }
+    }
     if (wCol === undefined || dCol === undefined) return { error: 'unrecognised' }
     measurements = bodyCsvMeasurements(rows)
     if (map.weightKg !== undefined) fileUnit = 'kg'
