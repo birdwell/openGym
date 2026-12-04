@@ -487,7 +487,7 @@ renders from, so the screen cannot drift from the payload — are:
 | --- | --- |
 | `plan` | routines, exercises, sets/reps, schedule, progression settings |
 | `training` | logged sets, targets, effort ratings, durations, PRs, session notes and the notes on single sets in the review window |
-| `bodyweight` | weigh-ins in the window and your goal weight |
+| `bodyweight` | weigh-ins in the window, your goal weight and weekly-rate range |
 | `profile` | the intake answers you gave the Coach, including any limitations |
 | `cohort` (optional) | only with comparison on and your own opt-in: anonymous medians from the other people sharing — never their data, and never yours to them beyond the same medians |
 | `prefs` | unit, language, effort scale |
