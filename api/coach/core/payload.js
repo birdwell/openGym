@@ -12,7 +12,7 @@
  */
 import { glyphStr } from './glyphs.js';
 import { LIBRARY, LIB_BY_ID, libraryHas, libraryName, librarySlice, swapSlice, isStretch, MAX_LIBRARY, ownsNoDumbbells, gymMachines } from './library.js';
-import { muscleLoad, gymOf, challengesOf, recordsOf, measurementsOf, healthOf, rotationOf } from './context.js';
+import { muscleLoad, gymOf, challengesOf, recordsOf, measurementsOf, healthOf, rotationOf, weightGoalOf } from './context.js';
 import { shareOf } from './categories.js';
 import { asksForBodyweight, cleanHits } from './routine-library.js';
 
@@ -671,6 +671,11 @@ export function build(S, opts = {}) {
     const challenges = opts.kind === 'review' || opts.kind === 'ask' ? challengesOf(S, now) : null;
     if (challenges) p.challenges = challenges;
   }
+  // Where their body weight is headed and how fast (goal weight, the weekly-rate range). A plan
+  // built for someone losing weight has to be one a calorie deficit can carry, so every job reads
+  // it, a first plan included. It is the 'bodyweight' category the consent screen already names.
+  const weightGoal = weightGoalOf(S);
+  if (weightGoal) p.weightGoal = weightGoal;
   // The switchable categories (core/categories.js OPTIONAL_CATEGORIES): strength trends, body
   // measurements and, only when switched on, health. A review and a question read them; the loop
   // order goes along with the plan.
