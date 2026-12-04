@@ -6063,4 +6063,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "당신의 것이에요. 휴대폰 앱에서 고르세요: 설정, 화면과 홈, 앱 아이콘.",
   "Yours. Settings, Look & Home, App icon.": "당신의 것이에요. 설정, 화면과 홈, 앱 아이콘.",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "openGym에 여동생이 생겼어요. 식단, 보충제, 체중을 openGym처럼 내 서버에서, 광고도 엿보는 사람도 없이. 지금은 비공개 베타이고, 당신은 남들보다 빨라요.",
+  "Calories and protein from your food app": "식단 앱의 칼로리와 단백질",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "하루 평균이 체중 추세 아래에 표시돼요. 이 휴대폰에서만 읽고, 어디에도 보내지 않아요.",
+  "{0} kcal and {1} g protein a day": "하루 {0}kcal, 단백질 {1}g",
+  "{0} of the last 7 days logged": "최근 7일 중 {0}일 기록",
 }

@@ -6066,4 +6066,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "A tiéd. Válaszd ki a telefonos alkalmazásban: Beállítások, Megjelenés és Kezdőlap, Alkalmazásikon.",
   "Yours. Settings, Look & Home, App icon.": "A tiéd. Beállítások, Megjelenés és Kezdőlap, Alkalmazásikon.",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "Az openGymnek van egy húga. Étel, étrend-kiegészítők és testsúly, a saját szervereden, mint az openGym, reklám és kíváncsi szemek nélkül. Zárt bétában van, és te korán érkeztél.",
+  "Calories and protein from your food app": "Kalória és fehérje az étkezési appodból",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "A napi átlagod a súlytrend alatt jelenik meg. Csak ezen a telefonon olvassuk, sehova nem küldjük.",
+  "{0} kcal and {1} g protein a day": "Napi {0} kcal és {1} g fehérje",
+  "{0} of the last 7 days logged": "Az utolsó 7 napból {0} rögzítve",
 }

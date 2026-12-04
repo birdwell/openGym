@@ -6074,4 +6074,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "เป็นของคุณแล้ว เลือกได้ในแอปบนมือถือ: ตั้งค่า, หน้าตาและหน้าหลัก, ไอคอนแอป",
   "Yours. Settings, Look & Home, App icon.": "เป็นของคุณแล้ว ตั้งค่า, หน้าตาและหน้าหลัก, ไอคอนแอป",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "openGym มีน้องสาวแล้ว อาหาร อาหารเสริม และน้ำหนักตัว บนเซิร์ฟเวอร์ของคุณเองเหมือน openGym ไม่มีโฆษณา ไม่มีใครแอบดู ตอนนี้อยู่ในเบต้าแบบปิด และคุณมาก่อนใคร",
+  "Calories and protein from your food app": "แคลอรีและโปรตีนจากแอปอาหารของคุณ",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "ค่าเฉลี่ยต่อวันจะแสดงใต้แนวโน้มน้ำหนัก อ่านบนโทรศัพท์เครื่องนี้เท่านั้น ไม่ส่งไปที่ไหนเลย",
+  "{0} kcal and {1} g protein a day": "วันละ {0} kcal และโปรตีน {1} g",
+  "{0} of the last 7 days logged": "บันทึก {0} จาก 7 วันล่าสุด",
 }

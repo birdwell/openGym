@@ -6003,4 +6003,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "Det er dit. Vælg det i appen på din telefon: Indstillinger, Udseende og Hjem, App-ikon.",
   "Yours. Settings, Look & Home, App icon.": "Det er dit. Indstillinger, Udseende og Hjem, App-ikon.",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "openGym har fået en lillesøster. Mad, kosttilskud og kropsvægt, på din egen server ligesom openGym, uden reklamer og uden nogen der kigger med. Den er i privat beta, og du er tidligt ude.",
+  "Calories and protein from your food app": "Kalorier og protein fra din madapp",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "Dit daglige gennemsnit vises under vægttrenden. Læses kun på denne telefon og sendes aldrig nogen steder hen.",
+  "{0} kcal and {1} g protein a day": "{0} kcal og {1} g protein om dagen",
+  "{0} of the last 7 days logged": "{0} af de sidste 7 dage logget",
 }

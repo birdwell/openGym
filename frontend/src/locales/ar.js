@@ -6118,4 +6118,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "إنها لك. اخترها في التطبيق على هاتفك: الإعدادات، المظهر والرئيسية، أيقونة التطبيق.",
   "Yours. Settings, Look & Home, App icon.": "إنها لك. الإعدادات، المظهر والرئيسية، أيقونة التطبيق.",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "لـ openGym أخت صغيرة. الطعام والمكملات ووزن الجسم، على خادمك الخاص مثل openGym، بلا إعلانات ولا أحد يتطفّل. إنها في نسخة تجريبية خاصة، وأنت من الأوائل.",
+  "Calories and protein from your food app": "السعرات والبروتين من تطبيق الطعام",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "يظهر متوسطك اليومي تحت اتجاه الوزن. يُقرأ على هذا الهاتف فقط ولا يُرسل إلى أي مكان.",
+  "{0} kcal and {1} g protein a day": "{0} سعرة و{1} غ بروتين يوميًا",
+  "{0} of the last 7 days logged": "سُجّل {0} من آخر 7 أيام",
 }

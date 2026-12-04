@@ -6063,4 +6063,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "Senin. Telefonundaki uygulamada seç: Ayarlar, Görünüm ve Ana sayfa, Uygulama simgesi.",
   "Yours. Settings, Look & Home, App icon.": "Senin. Ayarlar, Görünüm ve Ana sayfa, Uygulama simgesi.",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "openGym'in bir küçük kız kardeşi var. Yemek, takviyeler ve vücut ağırlığı, openGym gibi kendi sunucunda, reklamsız ve kimse okumadan. Kapalı betada ve sen erken geldin.",
+  "Calories and protein from your food app": "Beslenme uygulamandan kalori ve protein",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "Günlük ortalaman kilo eğiliminin altında görünür. Yalnızca bu telefonda okunur, hiçbir yere gönderilmez.",
+  "{0} kcal and {1} g protein a day": "Günde {0} kcal ve {1} g protein",
+  "{0} of the last 7 days logged": "Son 7 günün {0} günü kayıtlı",
 }

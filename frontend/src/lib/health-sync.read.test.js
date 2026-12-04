@@ -48,6 +48,11 @@ vi.mock('@capacitor/core', () => ({
       if (h.fail) throw Object.assign(new Error('no'), { code: h.fail })
       return h.vitals || {}
     },
+    readFood: async arg => {
+      h.calls.push(['readFood', arg])
+      if (h.fail) throw Object.assign(new Error('no'), { code: h.fail })
+      return h.food || {}
+    },
     write: async () => { h.calls.push(['write']) },
     remove: async () => {},
     openSettings: async () => {},
@@ -317,5 +322,28 @@ describe('vitals (v1.4.5)', () => {
   it('turns down when none of the four was allowed', async () => {
     h.granted = { heartRate: false, weight: false, vitals: false }
     expect((await hs.enableRead('vitals', getState, { apply })).reason).toBe('denied')
+  })
+})
+
+describe('food (calories and protein)', () => {
+  it('on the iPhone, asks for calories and protein, keeps the daily totals in this phone\'s file, never in the log', async () => {
+    vi.resetModules(); h.platform = 'ios'; hs = await import('./health-sync.js')
+    h.food = { days: [{ d: '2026-10-14', kcal: 1900.2, protein: 151 }] }
+    const r = await hs.enableRead('food', getState, { apply })
+    expect(r.ok).toBe(true)
+    expect(reads('request')[0][1].read).toEqual(['dietaryEnergy', 'protein'])
+    expect(reads('readFood')[0][1]).toEqual({ from: '2026-09-15' })
+    expect(file().food.days['2026-10-14']).toEqual({ kcal: 1900, protein: 151 })
+    expect(applied).toBe(0)
+    // Later reads look three days back, for a dinner logged the morning after.
+    await hs.readHealth(getState, { force: true, now: NOW + 3 * 60e3, apply })
+    expect(reads('readFood')[1][1]).toEqual({ from: '2026-10-12' })
+    const off = await hs.disableRead('food')
+    expect(off.readFood).toBe(false)
+    expect(off.food.days['2026-10-14'].kcal).toBe(1900)
+  })
+  it('is not offered on Android yet', async () => {
+    expect((await hs.enableRead('food', getState, { apply })).reason).toBe('unsupported')
+    expect(reads('request')).toEqual([])
   })
 })

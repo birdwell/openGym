@@ -6063,4 +6063,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "归你了。在手机上的 App 里选择：设置、外观与首页、应用图标。",
   "Yours. Settings, Look & Home, App icon.": "归你了。设置、外观与首页、应用图标。",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "openGym 有了一个妹妹。饮食、补剂和体重，像 openGym 一样放在你自己的服务器上，没有广告，也没人偷看。目前是私密测试版，你来得很早。",
+  "Calories and protein from your food app": "来自饮食 App 的热量和蛋白质",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "你的每日平均会显示在体重趋势下方。只在这部手机上读取，绝不发送到任何地方。",
+  "{0} kcal and {1} g protein a day": "每天 {0} 千卡、蛋白质 {1} 克",
+  "{0} of the last 7 days logged": "最近 7 天记录了 {0} 天",
 }

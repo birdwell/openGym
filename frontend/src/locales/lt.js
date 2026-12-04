@@ -6059,4 +6059,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "Ji tavo. Pasirink ją programėlėje telefone: Nustatymai, Išvaizda ir namai, Programėlės piktograma.",
   "Yours. Settings, Look & Home, App icon.": "Ji tavo. Nustatymai, Išvaizda ir namai, Programėlės piktograma.",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "openGym turi mažąją sesę. Maistas, papildai ir kūno svoris, tavo paties serveryje kaip openGym, be reklamų ir be smalsių akių. Ji privačioje beta versijoje, o tu čia anksti.",
+  "Calories and protein from your food app": "Kalorijos ir baltymai iš tavo maisto programėlės",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "Tavo dienos vidurkis rodomas po svorio tendencija. Skaitoma tik šiame telefone, niekur nesiunčiama.",
+  "{0} kcal and {1} g protein a day": "{0} kcal ir {1} g baltymų per dieną",
+  "{0} of the last 7 days logged": "Įrašyta {0} iš paskutinių 7 dienų",
 }

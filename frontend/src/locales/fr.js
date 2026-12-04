@@ -6063,4 +6063,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "À vous. Choisissez-la dans l’app sur votre téléphone : Réglages, Apparence et Accueil, Icône de l’app.",
   "Yours. Settings, Look & Home, App icon.": "À vous. Réglages, Apparence et Accueil, Icône de l’app.",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "openGym a une petite sœur. Repas, compléments et poids, sur votre propre serveur comme openGym, sans pub, sans personne qui lit par-dessus votre épaule. Elle est en bêta privée, et vous êtes en avance.",
+  "Calories and protein from your food app": "Calories et protéines de votre app de nutrition",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "Votre moyenne quotidienne s’affiche sous la tendance du poids. Lue sur ce téléphone uniquement, jamais envoyée ailleurs.",
+  "{0} kcal and {1} g protein a day": "{0} kcal et {1} g de protéines par jour",
+  "{0} of the last 7 days logged": "{0} des 7 derniers jours saisis",
 }

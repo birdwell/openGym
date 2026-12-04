@@ -39,6 +39,7 @@ public class AppleHealthPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "readBody", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "readVitals", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "readWorkouts", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "readFood", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "allowBirthDate", returnType: CAPPluginReturnPromise),
     ]
 
@@ -98,6 +99,9 @@ public class AppleHealthPlugin: CAPPlugin, CAPBridgedPlugin {
             if read.contains("steps"), let steps = HKObjectType.quantityType(forIdentifier: .stepCount) { types.insert(steps) }
             // Sport (v1.4.5, gm-hooks, lib/activities.js): other apps' workouts, as activities.
             if read.contains("exercise") { types.insert(HKObjectType.workoutType()) }
+            // Food (lib/nutrition.ts): what a food app logged, for the line under the weight trend.
+            if read.contains("dietaryEnergy"), let kcal = HKObjectType.quantityType(forIdentifier: .dietaryEnergyConsumed) { types.insert(kcal) }
+            if read.contains("protein"), let protein = HKObjectType.quantityType(forIdentifier: .dietaryProtein) { types.insert(protein) }
             var share: Set<HKSampleType> = []
             if let write = call.getArray("write") as? [String], write.contains("calories"), let kcal = activeEnergy { share.insert(kcal); types.insert(kcal) }
             store.requestAuthorization(toShare: share, read: types) { _, _ in
@@ -300,6 +304,46 @@ public class AppleHealthPlugin: CAPPlugin, CAPBridgedPlugin {
             let hrv = await self.points(.heartRateVariabilitySDNN, .secondUnit(with: .milli), predicate)
             let steps = await self.dailySteps(from: start, fmt: fmt)
             call.resolve(["sleep": sleepRows, "rhr": rhr, "hrv": hrv, "steps": steps, "hrvKind": "sdnn"])
+        }
+    }
+
+    /// Food (lib/nutrition.ts): the calories (kcal) and protein (g) per local day from local midnight
+    /// of `from` ('YYYY-MM-DD') on, as Apple Health totals them, { days: [{ d, kcal?, protein? }] }.
+    /// A day with neither logged is left out. Not allowed reads nothing, as everywhere else here.
+    @objc func readFood(_ call: CAPPluginCall) {
+        let fmt = DateFormatter()
+        fmt.calendar = Calendar(identifier: .gregorian)
+        fmt.locale = Locale(identifier: "en_US_POSIX")
+        fmt.timeZone = TimeZone.current
+        fmt.dateFormat = "yyyy-MM-dd"
+        guard let from = call.getString("from"), let day = fmt.date(from: from) else { call.reject("from is needed", "failed"); return }
+        guard HKHealthStore.isHealthDataAvailable() else { call.reject("Apple Health is not available", "unavailable"); return }
+        let start = Calendar.current.startOfDay(for: day)
+        Task {
+            let kcal = await self.dailySums(.dietaryEnergyConsumed, .kilocalorie(), from: start, fmt: fmt)
+            let protein = await self.dailySums(.dietaryProtein, .gram(), from: start, fmt: fmt)
+            var rows: [String: [String: Any]] = [:]
+            for (d, v) in kcal { rows[d, default: ["d": d]]["kcal"] = v }
+            for (d, v) in protein { rows[d, default: ["d": d]]["protein"] = v }
+            call.resolve(["days": rows.keys.sorted().compactMap { rows[$0] }])
+        }
+    }
+
+    /// The total of `id` per local day from `start` on, keyed by 'YYYY-MM-DD'; days without any left out.
+    private func dailySums(_ id: HKQuantityTypeIdentifier, _ unit: HKUnit, from start: Date, fmt: DateFormatter) async -> [String: Double] {
+        guard let type = HKObjectType.quantityType(forIdentifier: id) else { return [:] }
+        return await withCheckedContinuation { cont in
+            let q = HKStatisticsCollectionQuery(quantityType: type, quantitySamplePredicate: HKQuery.predicateForSamples(withStart: start, end: nil),
+                                                options: .cumulativeSum, anchorDate: start, intervalComponents: DateComponents(day: 1))
+            q.initialResultsHandler = { _, results, _ in
+                var out: [String: Double] = [:]
+                results?.enumerateStatistics(from: start, to: Date()) { stat, _ in
+                    let n = stat.sumQuantity()?.doubleValue(for: unit) ?? 0
+                    if n > 0 { out[fmt.string(from: stat.startDate)] = n }
+                }
+                cont.resume(returning: out)
+            }
+            store.execute(q)
         }
     }
 
