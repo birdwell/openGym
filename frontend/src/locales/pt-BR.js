@@ -4471,6 +4471,9 @@ export const PT_BR_OVERRIDES = {
   "{0} line still needs a look.": "{0} linha ainda precisa de uma olhada.",
   "{0} lines still need a look.": "{0} linhas ainda precisam de uma olhada.",
   "Save workout": "Salvar treino",
+  "Calories and protein from your food app": "Calorias e proteína do seu app de alimentação",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "Sua média diária aparece embaixo da tendência do peso. Lida só neste celular, nunca enviada para lugar nenhum.",
+  "{0} of the last 7 days logged": "{0} dos últimos 7 dias registrados",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

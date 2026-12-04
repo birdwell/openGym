@@ -6028,4 +6028,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "Milikmu. Pilih di aplikasi di ponselmu: Pengaturan, Tampilan & Beranda, Ikon aplikasi.",
   "Yours. Settings, Look & Home, App icon.": "Milikmu. Pengaturan, Tampilan & Beranda, Ikon aplikasi.",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "openGym punya adik perempuan. Makanan, suplemen, dan berat badan, di servermu sendiri seperti openGym, tanpa iklan dan tanpa ada yang mengintip. Masih beta privat, dan kamu datang lebih awal.",
+  "Calories and protein from your food app": "Kalori dan protein dari aplikasi makananmu",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "Rata-rata harianmu tampil di bawah tren berat. Dibaca hanya di ponsel ini, tidak pernah dikirim ke mana pun.",
+  "{0} kcal and {1} g protein a day": "{0} kkal dan {1} g protein sehari",
+  "{0} of the last 7 days logged": "{0} dari 7 hari terakhir tercatat",
 };

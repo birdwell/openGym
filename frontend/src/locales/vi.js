@@ -6029,4 +6029,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "Của bạn. Chọn nó trong ứng dụng trên điện thoại: Cài đặt, Giao diện & Trang chủ, Biểu tượng ứng dụng.",
   "Yours. Settings, Look & Home, App icon.": "Của bạn. Cài đặt, Giao diện & Trang chủ, Biểu tượng ứng dụng.",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "openGym có một cô em gái. Ăn uống, thực phẩm bổ sung và cân nặng, trên máy chủ của riêng bạn như openGym, không quảng cáo và không ai nhòm ngó. Đang trong bản beta riêng, và bạn đến sớm đấy.",
+  "Calories and protein from your food app": "Calo và đạm từ ứng dụng ăn uống của bạn",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "Mức trung bình mỗi ngày hiện dưới xu hướng cân nặng. Chỉ đọc trên điện thoại này, không bao giờ gửi đi đâu.",
+  "{0} kcal and {1} g protein a day": "{0} kcal và {1} g đạm mỗi ngày",
+  "{0} of the last 7 days logged": "Đã ghi {0} trong 7 ngày qua",
 };

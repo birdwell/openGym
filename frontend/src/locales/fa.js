@@ -6029,4 +6029,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "مال توست. در برنامهٔ گوشی‌ات انتخابش کن: تنظیمات، ظاهر و خانه، نماد برنامه.",
   "Yours. Settings, Look & Home, App icon.": "مال توست. تنظیمات، ظاهر و خانه، نماد برنامه.",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "openGym یک خواهر کوچک دارد. غذا، مکمل‌ها و وزن بدن، روی سرور خودت مثل openGym، بدون تبلیغ و بدون اینکه کسی سرک بکشد. در بتای خصوصی است و تو زود آمده‌ای.",
+  "Calories and protein from your food app": "کالری و پروتئین از اپ غذایت",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "میانگین روزانه‌ات زیر روند وزن نشان داده می‌شود. فقط روی همین گوشی خوانده می‌شود و هرگز جایی فرستاده نمی‌شود.",
+  "{0} kcal and {1} g protein a day": "روزی {0} کیلوکالری و {1} گرم پروتئین",
+  "{0} of the last 7 days logged": "{0} روز از ۷ روز گذشته ثبت شده",
 }

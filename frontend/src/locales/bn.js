@@ -6142,4 +6142,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "এটা আপনার। ফোনের অ্যাপে বেছে নিন: সেটিংস, চেহারা ও হোম, অ্যাপ আইকন।",
   "Yours. Settings, Look & Home, App icon.": "এটা আপনার। সেটিংস, চেহারা ও হোম, অ্যাপ আইকন।",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "openGym-এর একটি ছোট বোন আছে। খাবার, সাপ্লিমেন্ট আর শরীরের ওজন, openGym-এর মতোই আপনার নিজের সার্ভারে, বিজ্ঞাপন ছাড়া, কেউ উঁকি দেয় না। এটি প্রাইভেট বেটায় আছে, আর আপনি আগেভাগে এসেছেন।",
+  "Calories and protein from your food app": "আপনার খাবারের অ্যাপ থেকে ক্যালোরি আর প্রোটিন",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "আপনার দৈনিক গড় ওজনের ট্রেন্ডের নিচে দেখায়। শুধু এই ফোনে পড়া হয়, কোথাও পাঠানো হয় না।",
+  "{0} kcal and {1} g protein a day": "দিনে {0} kcal আর {1} g প্রোটিন",
+  "{0} of the last 7 days logged": "শেষ ৭ দিনের {0} দিন লগ করা",
 }

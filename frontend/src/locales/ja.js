@@ -5995,4 +5995,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "あなたのものです。スマホのアプリで選んでください：設定、表示とホーム、アプリアイコン。",
   "Yours. Settings, Look & Home, App icon.": "あなたのものです。設定、表示とホーム、アプリアイコン。",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "openGymに妹ができました。食事、サプリ、体重を、openGymと同じく自分のサーバーで。広告なし、誰にも見られません。いまはプライベートベータで、あなたは一足早い参加者です。",
+  "Calories and protein from your food app": "食事アプリのカロリーとタンパク質",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "1日の平均が体重の傾向の下に表示されます。このスマホの中だけで読み取り、どこにも送りません。",
+  "{0} kcal and {1} g protein a day": "1日 {0} kcal・タンパク質 {1} g",
+  "{0} of the last 7 days logged": "直近7日のうち{0}日を記録",
 }

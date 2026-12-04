@@ -6067,4 +6067,8 @@ export default {
   "Yours. Pick it in the app on your phone: Settings, Look & Home, App icon.": "Он твой. Выбери его в приложении на телефоне: Настройки, Вид и Главная, Значок приложения.",
   "Yours. Settings, Look & Home, App icon.": "Он твой. Настройки, Вид и Главная, Значок приложения.",
   "openGym has a little sister. Food, supplements and body weight, on your own server like openGym, no ads, nobody reading along. It is in private beta, and you are early.": "У openGym появилась младшая сестра. Еда, добавки и вес тела, на твоём собственном сервере, как openGym, без рекламы и без посторонних глаз. Она в закрытой бете, и ты здесь одним из первых.",
+  "Calories and protein from your food app": "Калории и белок из твоего приложения для питания",
+  "Your daily average shows under the weight trend. Read on this phone only, never sent anywhere.": "Среднее за день показывается под трендом веса. Читается только на этом телефоне и никуда не отправляется.",
+  "{0} kcal and {1} g protein a day": "{0} ккал и {1} г белка в день",
+  "{0} of the last 7 days logged": "Записано {0} из последних 7 дней",
 }

@@ -21,6 +21,7 @@
 import { mergeHeartRate, mergeWeighIns, lacksHeartRate, mergeBodyComp } from './health-read.js'
 import { mergeVitals } from './vitals.js'
 import { mergeHealthActivities } from './activities.js'
+import { mergeFood } from './nutrition.ts'
 import { isoOf } from './format.js'
 import { MOBILE, nativePlatform, readJsonFile, writeJsonFile } from './mobile.js'
 import { healthRecords, planSync, writtenIds, goneIds } from './health-connect.js'
@@ -283,6 +284,7 @@ let lastWeightRead = 0
 let lastBodyRead = 0
 let lastVitalsRead = 0
 let lastSportRead = 0
+let lastFoodRead = 0
 
 // The hub's names for what the body-composition switch reads; Apple Health has the first two.
 export const BODY_READS = ['bodyFat', 'leanMass', 'boneMass', 'bodyWater', 'bmr']
@@ -292,11 +294,15 @@ export const VITAL_READS = ['sleep', 'restingHeartRate', 'hrv', 'steps']
 // Sport (v1.4.5, gm-hooks, lib/activities.js): other apps' workouts (a run from Strava or the watch,
 // a padel match) as activities. One permission: the store's exercise sessions / workouts.
 export const SPORT_READS = ['exercise']
-const readKey = kind => (kind === 'hr' ? 'readHr' : kind === 'body' ? 'readBody' : kind === 'vitals' ? 'readVitals' : kind === 'sport' ? 'readSport' : 'readWeight')
-const anyRead = h => !!(h && (h.readHr || h.readWeight || h.readBody || h.readVitals || h.readSport))
+// Food (lib/nutrition.ts): the calories and protein a food app saved, as daily totals. iPhone only
+// for now; Health Connect's nutrition records are not read yet.
+export const FOOD_READS = ['dietaryEnergy', 'protein']
+const READ_KEY = { hr: 'readHr', body: 'readBody', vitals: 'readVitals', sport: 'readSport', food: 'readFood' }
+const readKey = kind => READ_KEY[kind] || 'readWeight'
+const anyRead = h => !!(h && (h.readHr || h.readWeight || h.readBody || h.readVitals || h.readSport || h.readFood))
 
 /**
- * Turns one of the reads on (`kind`: 'hr' | 'weight' | 'body' | 'vitals' | 'sport'): asks for that read permission
+ * Turns one of the reads on (`kind`: 'hr' | 'weight' | 'body' | 'vitals' | 'sport' | 'food'): asks for that read permission
  * only, then reads once. Resolves with { ok, reason }; reason 'denied' when it was not granted.
  */
 export async function enableRead(kind, getState, { apply = null } = {}) {
@@ -304,10 +310,11 @@ export async function enableRead(kind, getState, { apply = null } = {}) {
   if (!p) return { ok: false, reason: 'unsupported' }
   const st = await p.HC.status().catch(() => ({ status: 'unsupported' }))
   if (st.status !== 'available') return { ok: false, reason: st.status }
-  const perm = kind === 'hr' ? 'heartRate' : kind === 'body' ? 'body' : kind === 'vitals' ? 'vitals' : kind === 'sport' ? 'exercise' : 'weight'
+  if (kind === 'food' && p.platform !== 'ios') return { ok: false, reason: 'unsupported' }
+  const perm = kind === 'hr' ? 'heartRate' : kind === 'body' ? 'body' : kind === 'vitals' ? 'vitals' : kind === 'sport' ? 'exercise' : kind === 'food' ? 'food' : 'weight'
   // The history permission only where Health Connect has it (status says so); Apple Health has none.
   const history = kind === 'weight' && p.platform !== 'ios' && st.history === true
-  const read = kind === 'body' ? BODY_READS : kind === 'vitals' ? VITAL_READS : kind === 'sport' ? SPORT_READS : history ? [perm, 'history'] : [perm]
+  const read = kind === 'body' ? BODY_READS : kind === 'vitals' ? VITAL_READS : kind === 'sport' ? SPORT_READS : kind === 'food' ? FOOD_READS : history ? [perm, 'history'] : [perm]
   const res = await p.HC.requestPermissions({ read, write: [] }).catch(() => null)
   // Apple Health never says whether reading was allowed (that it was refused is itself private):
   // `read` is then missing, and a refusal just reads nothing. Body composition: any one of them.
@@ -449,6 +456,18 @@ async function readOnce(getState, force, now, applyFn) {
         s => { mergeHealthActivities(s, records, { src, now }) })
       const newest = records.reduce((m, r) => Math.max(m, Number(r?.start) || 0), 0)
       if (newest > h.sCursor) h.sCursor = newest
+    } catch (e) { if (!error) fail(e) }
+  }
+
+  // Food: the last three days again (yesterday's dinner is often logged the morning after), the
+  // month before the first time. Into this phone's file only, like the vitals.
+  if (h.readFood && (force ? now - lastFoodRead >= RESUME_EVERY_MS : now - lastFoodRead >= READ_EVERY_MS)) {
+    try {
+      const known = Object.keys(h.food?.days || {}).length > 0
+      const from = isoOf(new Date(now - (known ? 3 : 30) * 24 * 3600e3))
+      const res = await p.HC.readFood({ from })
+      lastFoodRead = now
+      h.food = mergeFood(h.food, res || {}, { from, today: isoOf(new Date(now)) })
     } catch (e) { if (!error) fail(e) }
   }
 
