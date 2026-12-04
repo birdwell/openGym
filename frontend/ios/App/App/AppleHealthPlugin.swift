@@ -320,8 +320,13 @@ public class AppleHealthPlugin: CAPPlugin, CAPBridgedPlugin {
         guard HKHealthStore.isHealthDataAvailable() else { call.reject("Apple Health is not available", "unavailable"); return }
         let start = Calendar.current.startOfDay(for: day)
         Task {
-            let kcal = await self.dailySums(.dietaryEnergyConsumed, .kilocalorie(), from: start, fmt: fmt)
-            let protein = await self.dailySums(.dietaryProtein, .gram(), from: start, fmt: fmt)
+            // A failed query rejects, so JS keeps the days it has instead of taking an empty answer
+            // as "nothing logged" (mergeFood rewrites the days a read covered).
+            let kcal: [String: Double], protein: [String: Double]
+            do {
+                kcal = try await self.dailySums(.dietaryEnergyConsumed, .kilocalorie(), from: start, fmt: fmt)
+                protein = try await self.dailySums(.dietaryProtein, .gram(), from: start, fmt: fmt)
+            } catch { self.fail(call, error); return }
             var rows: [String: [String: Any]] = [:]
             for (d, v) in kcal { rows[d, default: ["d": d]]["kcal"] = v }
             for (d, v) in protein { rows[d, default: ["d": d]]["protein"] = v }
@@ -330,12 +335,14 @@ public class AppleHealthPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     /// The total of `id` per local day from `start` on, keyed by 'YYYY-MM-DD'; days without any left out.
-    private func dailySums(_ id: HKQuantityTypeIdentifier, _ unit: HKUnit, from start: Date, fmt: DateFormatter) async -> [String: Double] {
+    /// Reading not allowed answers with nothing, as everywhere else here; a real error throws.
+    private func dailySums(_ id: HKQuantityTypeIdentifier, _ unit: HKUnit, from start: Date, fmt: DateFormatter) async throws -> [String: Double] {
         guard let type = HKObjectType.quantityType(forIdentifier: id) else { return [:] }
-        return await withCheckedContinuation { cont in
+        return try await withCheckedThrowingContinuation { cont in
             let q = HKStatisticsCollectionQuery(quantityType: type, quantitySamplePredicate: HKQuery.predicateForSamples(withStart: start, end: nil),
                                                 options: .cumulativeSum, anchorDate: start, intervalComponents: DateComponents(day: 1))
-            q.initialResultsHandler = { _, results, _ in
+            q.initialResultsHandler = { _, results, error in
+                if let error = error, (error as? HKError)?.code != .errorAuthorizationDenied { cont.resume(throwing: error); return }
                 var out: [String: Double] = [:]
                 results?.enumerateStatistics(from: start, to: Date()) { stat, _ in
                     let n = stat.sumQuantity()?.doubleValue(for: unit) ?? 0

@@ -342,6 +342,15 @@ describe('food (calories and protein)', () => {
     expect(off.readFood).toBe(false)
     expect(off.food.days['2026-10-14'].kcal).toBe(1900)
   })
+  it('a failed read keeps the days it already had', async () => {
+    vi.resetModules(); h.platform = 'ios'; hs = await import('./health-sync.js')
+    h.food = { days: [{ d: '2026-10-14', kcal: 1900, protein: 151 }] }
+    await hs.enableRead('food', getState, { apply })
+    h.fail = 'failed'
+    await hs.readHealth(getState, { force: true, now: NOW + 3 * 60e3, apply })
+    expect(file().food.days['2026-10-14']).toEqual({ kcal: 1900, protein: 151 })
+    expect(file().readError).toBe('failed')
+  })
   it('is not offered on Android yet', async () => {
     expect((await hs.enableRead('food', getState, { apply })).reason).toBe('unsupported')
     expect(reads('request')).toEqual([])
