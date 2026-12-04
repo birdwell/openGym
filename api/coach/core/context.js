@@ -260,8 +260,8 @@ export function weightGoalOf(S) {
   const goal = fin(S?.targetW);
   const hasGoal = goal > 0 && goal < 1000;
   const last = list(S?.bodyweight)
-    .filter(b => isMap(b) && typeof b.d === 'string' && fin(b.w) > 0 && fin(b.w) < 1000)
-    .sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0)).pop();
+    .filter(b => isMap(b) && typeof b.d === 'string' && /^\d{4}-\d{2}-\d{2}/.test(b.d) && fin(b.w) > 0 && fin(b.w) < 1000)
+    .sort((a, b) => (a.d.slice(0, 10) < b.d.slice(0, 10) ? -1 : a.d.slice(0, 10) > b.d.slice(0, 10) ? 1 : 0)).pop();
   const rg = isMap(S?.rateGoal) && ['lose', 'gain', 'hold'].includes(S.rateGoal.dir) ? S.rateGoal : null;
   const a = rg ? Math.abs(fin(rg.lo)) : NaN, b = rg ? Math.abs(fin(rg.hi)) : NaN;
   const lo = Number.isFinite(a) ? a : 0, hi = Number.isFinite(b) ? b : 0;

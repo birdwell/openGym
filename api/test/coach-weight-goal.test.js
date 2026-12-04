@@ -62,3 +62,10 @@ test('a hold range: sizes, read as plus or minus `hi` by the prompt', async () =
   assert.match(src, /holding anything from `-hi` to `hi`/);
   assert.match(src, /not proof of what they eat now/);
 });
+
+test('a weigh-in without a real date never stands for the latest', () => {
+  const S = { targetW: 92, bodyweight: [...weighIns, { d: 'zzz', w: 60 }, { d: 'yesterday', w: 200 }] };
+  const g = weightGoalOf(S);
+  assert.equal(g.latest, 118.9);
+  assert.equal(g.dir, 'lose');
+});
