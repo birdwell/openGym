@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { workoutVolume } from './history.js'
-import { parseWhen, parseWorkoutCSV, parseBodyweight, mergeImport } from './import-csv.js'
+import { parseWhen, parseWorkoutCSV, parseBodyweight, parseImport, mergeImport } from './import-csv.js'
 
 const CSV = [
   'Date,Exercise,Weight,Reps,Set Type',
@@ -341,5 +341,23 @@ describe('AM/PM time parsing', () => {
     expect((push.end - push.start) / 60000).toBe(81)
     expect(legs.start).toBe(new Date(2025, 11, 28, 18, 10).getTime())
     expect((legs.end - legs.start) / 60000).toBe(50)
+  })
+})
+
+describe('Happy Scale export', () => {
+  const csv = 'Date,Recorded,Moving Average\n2024-03-01,180.00,180.00\n2024-03-02,178.50,179.20\n2024-03-03,179.40,179.10\n'
+
+  it('reads the Recorded column as the weigh-in, not the moving average', () => {
+    const parsed = parseBodyweight(csv, { unit: 'lb' })
+    expect(parsed.source).toBe('Happy Scale')
+    expect(parsed.bodyweight.map(b => [b.d, b.w])).toEqual([['2024-03-01', 180], ['2024-03-02', 178.5], ['2024-03-03', 179.4]])
+    expect(parsed.from).toBe('2024-03-01')
+    expect(parsed.to).toBe('2024-03-03')
+  })
+
+  it('comes through parseImport as body weight', () => {
+    const parsed = parseImport(csv, { unit: 'lb' })
+    expect(parsed.kind).toBe('bodyweight')
+    expect(parsed.bodyweight).toHaveLength(3)
   })
 })
