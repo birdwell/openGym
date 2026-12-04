@@ -10,6 +10,8 @@
  *   gym         the active gym's equipment (#808): what it can load, so a suggested weight or a
  *               swap fits the place you are standing in. Sizes only, never the gym's name.
  *   challenges  this month's three goals and which are done, so a plan can lean toward them.
+ *   weightGoal  where their body weight is headed and how fast (goal weight, weekly-rate range),
+ *               so a plan built during a cut is one a calorie deficit can carry.
  *
  * No clock is read: `now` is handed in (epoch ms), so the server, the phone and the tests agree.
  */
@@ -246,3 +248,36 @@ export function rotationOf(S) {
   const at = Number.isInteger(r.at) && r.at >= 0 ? r.at % seq.length : 0;
   return { sequence: seq, next: seq[at] };
 }
+
+/**
+ * The body-weight goal: the goal weight (S.targetW), the latest weigh-in, and the weekly-rate
+ * range from the body-weight card (S.rateGoal, frontend lib/bodyweight.js rateCorridor), in the
+ * profile's unit. `dir` is the range's own direction, or else read from goal against latest
+ * (within 1% is hold). `rate.by` is 'w' (that much per week) or '%' (of body weight per week);
+ * `lo` and `hi` are sizes, the direction is `dir`. Null when neither a goal nor a range is set.
+ */
+export function weightGoalOf(S) {
+  const goal = fin(S?.targetW);
+  const hasGoal = goal > 0 && goal < 1000;
+  const last = list(S?.bodyweight)
+    .filter(b => isMap(b) && typeof b.d === 'string' && /^\d{4}-\d{2}-\d{2}/.test(b.d) && fin(b.w) > 0 && fin(b.w) < 1000)
+    .sort((a, b) => (a.d.slice(0, 10) < b.d.slice(0, 10) ? -1 : a.d.slice(0, 10) > b.d.slice(0, 10) ? 1 : 0)).pop();
+  const rg = isMap(S?.rateGoal) && ['lose', 'gain', 'hold'].includes(S.rateGoal.dir) ? S.rateGoal : null;
+  const a = rg ? Math.abs(fin(rg.lo)) : NaN, b = rg ? Math.abs(fin(rg.hi)) : NaN;
+  const lo = Number.isFinite(a) ? a : 0, hi = Number.isFinite(b) ? b : 0;
+  const rate = rg && Math.max(lo, hi) > 0 && Math.max(lo, hi) < 100
+    ? { by: rg.by === 'w' ? 'w' : '%', lo: r2(Math.min(lo, hi)), hi: r2(Math.max(lo, hi)) }
+    : null;
+  if (!hasGoal && !rate) return null;
+  const latest = last ? fin(last.w) : null;
+  let dir = rate ? rg.dir : null;
+  if (!dir && hasGoal && latest) dir = Math.abs(latest - goal) <= latest * 0.01 ? 'hold' : latest > goal ? 'lose' : 'gain';
+  return {
+    ...(dir ? { dir } : {}),
+    ...(hasGoal ? { goal: r1(goal) } : {}),
+    ...(latest ? { latest: r1(latest), on: last.d.slice(0, 10) } : {}),
+    ...(hasGoal && latest ? { toGo: r1(Math.abs(latest - goal)) } : {}),
+    ...(rate ? { rate } : {})
+  };
+}
+const r2 = v => Math.round(v * 100) / 100;

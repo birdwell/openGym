@@ -43,6 +43,9 @@ vi.mock('../sheets.jsx', () => ({
 }))
 
 import Settings from './Settings.jsx'
+import { hasMotion } from '../lib/shake.js'
+import { activeSeason } from '../lib/seasonal.js'
+import { adventOpenable } from '../lib/advent.js'
 import { FLOWS } from '../lib/tour.js'
 import { bindUI } from '../components/ui.jsx'
 import { useUI } from '../store/useUI.js'
@@ -275,6 +278,7 @@ describe('the search lands on a row', () => {
     ...guestWeb, user: mocks.user, mobile: mocks.MOBILE, pushOK: !mocks.MOBILE && mocks.push,
     reminderOn: !!mocks.S.reminder?.on, nudge: !!mocks.S.reminder?.nudge, autoBackup: !!mocks.S.autoBackup,
     synced: !!mocks.sync, installTip: !mocks.MOBILE, hasMedia: false, wakeOK: true,
+    snowGlobe: hasMotion(), advent: activeSeason(mocks.S) === 'christmas' && adventOpenable(),
   })
   for (const [name, setUp] of Object.entries(scenarios)) it(name, async () => {
     setUp()
@@ -288,6 +292,13 @@ describe('the search lands on a row', () => {
       const have = [...titles(), ...[...host.querySelectorAll('.btn')].map(b => b.textContent.trim())]
       for (const title of want) expect(have, `${page}: ${title}`).toContain(title)
     }
+  })
+
+  it('the December rows are found only where the page shows them', () => {
+    const base = { ...ctxNow() }
+    const titlesFor = ctx => searchSettings('advent', ctx).map(h => h.title)
+    expect(titlesFor({ ...base, advent: false })).not.toContain('Advent calendar')
+    expect(searchSettings('snow globe', { ...base, snowGlobe: false }).map(h => h.title)).not.toContain('Shake for a snow globe')
   })
 
   // Rows that are not settings, so the search leaves them out (#1105). One line each, with why.

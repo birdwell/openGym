@@ -7,7 +7,7 @@
 export const DATA_CATEGORIES = Object.freeze([
   'plan',        // routines, exercises, sets/reps, schedule, progression settings
   'training',    // logged sets, targets, effort ratings, durations, PRs, session notes in the review window
-  'bodyweight',  // weigh-ins in the window and your goal weight
+  'bodyweight',  // weigh-ins in the window, your goal weight and weekly-rate range
   'profile',     // the intake answers you gave the Coach, including any limitations
   'prefs'        // unit, language, effort scale
 ]);
